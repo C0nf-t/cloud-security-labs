@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.tfstate*
+.terraform/
+# never commit credentials
+.aws/
+*.pem
+*.key
+*credentials*
+*.tfvars
+.azure/
+gcloud/
+
+# macOS
+.DS_Store
