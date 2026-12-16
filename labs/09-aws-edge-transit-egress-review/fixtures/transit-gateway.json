@@ -1,0 +1,73 @@
+{
+  "_note": "Combined from describe-transit-gateway-attachments, get-transit-gateway-route-table-associations and search-transit-gateway-routes.",
+  "TransitGatewayId": "tgw-core",
+  "Attachments": [
+    {
+      "TransitGatewayAttachmentId": "att-edge",
+      "ResourceId": "vpc-edge",
+      "AssociatedRouteTableId": "tgw-rtb-workload"
+    },
+    {
+      "TransitGatewayAttachmentId": "att-prod",
+      "ResourceId": "vpc-prod",
+      "AssociatedRouteTableId": "tgw-rtb-workload"
+    },
+    {
+      "TransitGatewayAttachmentId": "att-vendor",
+      "ResourceId": "vpc-vendor",
+      "AssociatedRouteTableId": "tgw-rtb-shared"
+    },
+    {
+      "TransitGatewayAttachmentId": "att-inspect",
+      "ResourceId": "vpc-inspect",
+      "AssociatedRouteTableId": "tgw-rtb-inspection"
+    }
+  ],
+  "RouteTables": [
+    {
+      "TransitGatewayRouteTableId": "tgw-rtb-workload",
+      "Routes": [
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "Type": "static",
+          "AttachmentId": "att-inspect"
+        }
+      ]
+    },
+    {
+      "TransitGatewayRouteTableId": "tgw-rtb-shared",
+      "Routes": [
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "Type": "static",
+          "AttachmentId": "att-inspect"
+        },
+        {
+          "DestinationCidrBlock": "10.110.0.0/16",
+          "Type": "propagated",
+          "AttachmentId": "att-prod"
+        }
+      ]
+    },
+    {
+      "TransitGatewayRouteTableId": "tgw-rtb-inspection",
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.100.0.0/16",
+          "Type": "propagated",
+          "AttachmentId": "att-edge"
+        },
+        {
+          "DestinationCidrBlock": "10.110.0.0/16",
+          "Type": "propagated",
+          "AttachmentId": "att-prod"
+        },
+        {
+          "DestinationCidrBlock": "10.130.0.0/16",
+          "Type": "propagated",
+          "AttachmentId": "att-vendor"
+        }
+      ]
+    }
+  ]
+}

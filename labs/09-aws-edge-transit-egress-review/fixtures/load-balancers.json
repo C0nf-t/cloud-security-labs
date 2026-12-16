@@ -1,0 +1,50 @@
+{
+  "_note": "Combined from describe-load-balancers, describe-listeners and describe-target-health.",
+  "LoadBalancers": [
+    {
+      "LoadBalancerName": "edge-alb",
+      "Type": "application",
+      "Scheme": "internet-facing",
+      "SecurityGroups": [
+        "sg-edge-alb"
+      ],
+      "Listeners": [
+        {
+          "Port": 443,
+          "Protocol": "HTTPS",
+          "SslPolicy": "ELBSecurityPolicy-2016-08",
+          "DefaultAction": "forward",
+          "Targets": [
+            "10.100.10.11:8443"
+          ]
+        },
+        {
+          "Port": 80,
+          "Protocol": "HTTP",
+          "DefaultAction": "forward",
+          "Targets": [
+            "10.100.10.11:8443"
+          ]
+        }
+      ]
+    },
+    {
+      "LoadBalancerName": "tools-nlb",
+      "Type": "network",
+      "Scheme": "internet-facing",
+      "SecurityGroups": [
+        "sg-nlb-tools"
+      ],
+      "Listeners": [
+        {
+          "Port": 9000,
+          "Protocol": "TCP",
+          "DefaultAction": "forward",
+          "Targets": [
+            "10.100.10.90:9000"
+          ]
+        }
+      ]
+    }
+  ]
+}

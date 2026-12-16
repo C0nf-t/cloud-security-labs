@@ -1,0 +1,39 @@
+{
+  "Subnets": [
+    {
+      "SubnetId": "subnet-edge-pub",
+      "VpcId": "vpc-edge",
+      "CidrBlock": "10.100.1.0/24"
+    },
+    {
+      "SubnetId": "subnet-edge-app",
+      "VpcId": "vpc-edge",
+      "CidrBlock": "10.100.10.0/24"
+    },
+    {
+      "SubnetId": "subnet-prod-app",
+      "VpcId": "vpc-prod",
+      "CidrBlock": "10.110.10.0/24"
+    },
+    {
+      "SubnetId": "subnet-prod-db",
+      "VpcId": "vpc-prod",
+      "CidrBlock": "10.110.20.0/24"
+    },
+    {
+      "SubnetId": "subnet-prod-batch",
+      "VpcId": "vpc-prod",
+      "CidrBlock": "10.110.30.0/24"
+    },
+    {
+      "SubnetId": "subnet-prod-nat",
+      "VpcId": "vpc-prod",
+      "CidrBlock": "10.110.1.0/24"
+    },
+    {
+      "SubnetId": "subnet-vendor",
+      "VpcId": "vpc-vendor",
+      "CidrBlock": "10.130.10.0/24"
+    }
+  ]
+}

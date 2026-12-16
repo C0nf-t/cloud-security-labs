@@ -1,0 +1,44 @@
+{
+  "Vpcs": [
+    {
+      "VpcId": "vpc-edge",
+      "CidrBlock": "10.100.0.0/16",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "edge"
+        }
+      ]
+    },
+    {
+      "VpcId": "vpc-prod",
+      "CidrBlock": "10.110.0.0/16",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "prod-control-plane"
+        }
+      ]
+    },
+    {
+      "VpcId": "vpc-inspect",
+      "CidrBlock": "10.120.0.0/16",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "inspection"
+        }
+      ]
+    },
+    {
+      "VpcId": "vpc-vendor",
+      "CidrBlock": "10.130.0.0/16",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "vendor-telemetry"
+        }
+      ]
+    }
+  ]
+}

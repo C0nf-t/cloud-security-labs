@@ -25,6 +25,7 @@ Hands-on labs on **AWS, Azure and GCP security tools**, focused on **microsegmen
 | 06 | GCP Firewall Tags & Workload Identity | — | Analytics firm | GCP, gcloud | CLD-03 | Brief coming | 🟡 |
 | 07 | Keyless CI: GitHub Actions OIDC to AWS | — | SaaS | GitHub Actions, IAM OIDC |  | Brief coming | 🟡 |
 | 08 | Terraform Identity Guardrails (OPA) | — | Healthcare | Terraform, Conftest |  | Brief coming | 🟢 |
+| 09 | [AWS Edge, Transit Gateway and Egress Review](labs/09-aws-edge-transit-egress-review/) | Larkspur Compute | AI inference provider | Python, Terraform | CLD-06 | Brief ready | 🟢 |
 
 *Briefs marked "coming" are written just before I start each lab, so each lab can build on what the previous one taught.*
 

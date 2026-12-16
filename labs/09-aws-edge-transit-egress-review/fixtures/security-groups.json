@@ -1,0 +1,177 @@
+{
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-edge-alb",
+      "GroupName": "edge-alb",
+      "VpcId": "vpc-edge",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "UserIdGroupPairs": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 80,
+          "ToPort": 80,
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "UserIdGroupPairs": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-api",
+      "GroupName": "api-gateway",
+      "VpcId": "vpc-edge",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 8443,
+          "ToPort": 8443,
+          "IpRanges": [],
+          "UserIdGroupPairs": [
+            {
+              "GroupId": "sg-edge-alb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-jump",
+      "GroupName": "temp-jump",
+      "VpcId": "vpc-edge",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 22,
+          "ToPort": 22,
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "UserIdGroupPairs": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-legacy-rdp",
+      "GroupName": "legacy-rdp",
+      "VpcId": "vpc-edge",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 3389,
+          "ToPort": 3389,
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "UserIdGroupPairs": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-nlb-tools",
+      "GroupName": "ops-tools",
+      "VpcId": "vpc-edge",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 9000,
+          "ToPort": 9000,
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "UserIdGroupPairs": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-prod-app",
+      "GroupName": "prod-app",
+      "VpcId": "vpc-prod",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 8443,
+          "ToPort": 8443,
+          "IpRanges": [
+            {
+              "CidrIp": "10.100.10.0/24"
+            }
+          ],
+          "UserIdGroupPairs": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-prod-db",
+      "GroupName": "prod-db",
+      "VpcId": "vpc-prod",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 5432,
+          "ToPort": 5432,
+          "IpRanges": [
+            {
+              "CidrIp": "10.0.0.0/8"
+            }
+          ],
+          "UserIdGroupPairs": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-batch",
+      "GroupName": "batch",
+      "VpcId": "vpc-prod",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 22,
+          "ToPort": 22,
+          "IpRanges": [
+            {
+              "CidrIp": "10.120.0.0/16"
+            }
+          ],
+          "UserIdGroupPairs": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-vendor",
+      "GroupName": "vendor-agent",
+      "VpcId": "vpc-vendor",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "IpRanges": [
+            {
+              "CidrIp": "10.110.10.0/24"
+            }
+          ],
+          "UserIdGroupPairs": []
+        }
+      ]
+    }
+  ]
+}

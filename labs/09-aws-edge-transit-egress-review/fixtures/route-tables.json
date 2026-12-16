@@ -1,0 +1,129 @@
+{
+  "RouteTables": [
+    {
+      "RouteTableId": "rtb-edge-pub",
+      "VpcId": "vpc-edge",
+      "Associations": [
+        {
+          "SubnetId": "subnet-edge-pub"
+        }
+      ],
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.100.0.0/16",
+          "GatewayId": "local"
+        },
+        {
+          "DestinationCidrBlock": "10.0.0.0/8",
+          "TransitGatewayId": "tgw-core"
+        },
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "GatewayId": "igw-edge"
+        }
+      ]
+    },
+    {
+      "RouteTableId": "rtb-edge-app",
+      "VpcId": "vpc-edge",
+      "Associations": [
+        {
+          "SubnetId": "subnet-edge-app"
+        }
+      ],
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.100.0.0/16",
+          "GatewayId": "local"
+        },
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "TransitGatewayId": "tgw-core"
+        }
+      ]
+    },
+    {
+      "RouteTableId": "rtb-prod-main",
+      "VpcId": "vpc-prod",
+      "Associations": [
+        {
+          "SubnetId": "subnet-prod-app"
+        },
+        {
+          "SubnetId": "subnet-prod-db"
+        }
+      ],
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.110.0.0/16",
+          "GatewayId": "local"
+        },
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "TransitGatewayId": "tgw-core"
+        }
+      ]
+    },
+    {
+      "RouteTableId": "rtb-prod-batch",
+      "VpcId": "vpc-prod",
+      "Associations": [
+        {
+          "SubnetId": "subnet-prod-batch"
+        }
+      ],
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.110.0.0/16",
+          "GatewayId": "local"
+        },
+        {
+          "DestinationCidrBlock": "10.0.0.0/8",
+          "TransitGatewayId": "tgw-core"
+        },
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "NatGatewayId": "nat-prod-temp"
+        }
+      ]
+    },
+    {
+      "RouteTableId": "rtb-prod-nat",
+      "VpcId": "vpc-prod",
+      "Associations": [
+        {
+          "SubnetId": "subnet-prod-nat"
+        }
+      ],
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.110.0.0/16",
+          "GatewayId": "local"
+        },
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "GatewayId": "igw-prod"
+        }
+      ]
+    },
+    {
+      "RouteTableId": "rtb-vendor",
+      "VpcId": "vpc-vendor",
+      "Associations": [
+        {
+          "SubnetId": "subnet-vendor"
+        }
+      ],
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.130.0.0/16",
+          "GatewayId": "local"
+        },
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "TransitGatewayId": "tgw-core"
+        }
+      ]
+    }
+  ]
+}

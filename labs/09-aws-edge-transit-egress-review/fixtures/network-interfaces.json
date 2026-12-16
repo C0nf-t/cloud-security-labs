@@ -1,0 +1,121 @@
+{
+  "NetworkInterfaces": [
+    {
+      "NetworkInterfaceId": "eni-edge-alb",
+      "Description": "edge-alb",
+      "SubnetId": "subnet-edge-pub",
+      "VpcId": "vpc-edge",
+      "PrivateIpAddress": "10.100.1.10",
+      "Groups": [
+        {
+          "GroupId": "sg-edge-alb"
+        }
+      ],
+      "Association": {
+        "PublicIp": "203.0.113.10"
+      }
+    },
+    {
+      "NetworkInterfaceId": "eni-temp-jump",
+      "Description": "temp-jump",
+      "SubnetId": "subnet-edge-pub",
+      "VpcId": "vpc-edge",
+      "PrivateIpAddress": "10.100.1.50",
+      "Groups": [
+        {
+          "GroupId": "sg-jump"
+        }
+      ],
+      "Association": {
+        "PublicIp": "203.0.113.50"
+      }
+    },
+    {
+      "NetworkInterfaceId": "eni-tools-nlb",
+      "Description": "tools-nlb",
+      "SubnetId": "subnet-edge-pub",
+      "VpcId": "vpc-edge",
+      "PrivateIpAddress": "10.100.1.60",
+      "Groups": [
+        {
+          "GroupId": "sg-nlb-tools"
+        }
+      ],
+      "Association": {
+        "PublicIp": "203.0.113.60"
+      }
+    },
+    {
+      "NetworkInterfaceId": "eni-api-gw-1",
+      "Description": "api-gw-1",
+      "SubnetId": "subnet-edge-app",
+      "VpcId": "vpc-edge",
+      "PrivateIpAddress": "10.100.10.11",
+      "Groups": [
+        {
+          "GroupId": "sg-api"
+        }
+      ]
+    },
+    {
+      "NetworkInterfaceId": "eni-ops-dashboard",
+      "Description": "ops-dashboard",
+      "SubnetId": "subnet-edge-app",
+      "VpcId": "vpc-edge",
+      "PrivateIpAddress": "10.100.10.90",
+      "Groups": [
+        {
+          "GroupId": "sg-nlb-tools"
+        }
+      ]
+    },
+    {
+      "NetworkInterfaceId": "eni-prod-app-1",
+      "Description": "prod-app-1",
+      "SubnetId": "subnet-prod-app",
+      "VpcId": "vpc-prod",
+      "PrivateIpAddress": "10.110.10.11",
+      "Groups": [
+        {
+          "GroupId": "sg-prod-app"
+        }
+      ]
+    },
+    {
+      "NetworkInterfaceId": "eni-prod-db-1",
+      "Description": "prod-db-1",
+      "SubnetId": "subnet-prod-db",
+      "VpcId": "vpc-prod",
+      "PrivateIpAddress": "10.110.20.11",
+      "Groups": [
+        {
+          "GroupId": "sg-prod-db"
+        }
+      ]
+    },
+    {
+      "NetworkInterfaceId": "eni-batch-1",
+      "Description": "batch-1",
+      "SubnetId": "subnet-prod-batch",
+      "VpcId": "vpc-prod",
+      "PrivateIpAddress": "10.110.30.11",
+      "Groups": [
+        {
+          "GroupId": "sg-batch"
+        }
+      ]
+    },
+    {
+      "NetworkInterfaceId": "eni-vendor-agent",
+      "Description": "vendor-agent",
+      "SubnetId": "subnet-vendor",
+      "VpcId": "vpc-vendor",
+      "PrivateIpAddress": "10.130.10.11",
+      "Groups": [
+        {
+          "GroupId": "sg-vendor"
+        }
+      ]
+    }
+  ]
+}
